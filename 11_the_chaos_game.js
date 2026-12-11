@@ -1,83 +1,89 @@
 const r = require("raylib");
 
-function running() {
-    return !r.WindowShouldClose();
-}
+const running = () => !r.WindowShouldClose();
 
-function generateRandom(max) {
-    return Math.floor(Math.random() * max);
-}
+const generateRandom = (max) => Math.floor(Math.random() * max);
 
-function calcMidPoint(v1, v2) {
-    const x = (v1.x + v2.x) / 2;
-    const y = (v1.y + v2.y) / 2;
-    return { x, y };
-}
+const calcMidPoint = (v1, v2) => {
+  const x = (v1.x + v2.x) / 2;
+  const y = (v1.y + v2.y) / 2;
 
-function getSierpinskiPoints(triangle, startingPoint, totalPoints) {
-    const points = [];
+  return { x, y };
+};
 
-    for (let i = 0; i < totalPoints; i++) {
-        const side = generateRandom(3);
-        const midPoint = calcMidPoint(triangle[side], startingPoint);
-        points.push(midPoint);
-        startingPoint = midPoint;
-    }
+const getSierpinskiPoints = (triangle, startingPoint, totalPoints) => {
+  const points = [];
 
-    return points;
-}
+  for (let i = 0; i < totalPoints; i++) {
+    const side = generateRandom(3);
+    const midPoint = calcMidPoint(triangle[side], startingPoint);
 
-function setup() {
-    const world = {
-        height: 800,
-        width: 800,
-        triangle: {
-            0: { x: 100, y: 600 },
-            1: { x: 400, y: 100 },
-            2: { x: 700, y: 600 },
-        },
-        startingPoint: {
-            x: 550,
-            y: 400,
-        },
-        totalPoints: 100000,
-    }
+    points.push(midPoint);
+    startingPoint = midPoint;
+  }
 
-    world.points = getSierpinskiPoints(world.triangle, world.startingPoint, world.totalPoints);
+  return points;
+};
 
-    r.SetTraceLogLevel(r.LOG_NONE);
-    r.InitWindow(world.width, world.height, "Random");
-    r.SetTargetFPS(60);
+const setup = () => {
+  const world = {
+    height: 800,
+    width: 800,
+    triangle: {
+      0: { x: 100, y: 600 },
+      1: { x: 400, y: 100 },
+      2: { x: 700, y: 600 },
+    },
+    startingPoint: {
+      x: 550,
+      y: 400,
+    },
+    totalPoints: 100000,
+  };
 
-    return world;
-}
+  world.points = getSierpinskiPoints(
+    world.triangle,
+    world.startingPoint,
+    world.totalPoints,
+  );
 
-function update(world) { }
+  r.SetTraceLogLevel(r.LOG_NONE);
+  r.InitWindow(world.width, world.height, "Random");
+  r.SetTargetFPS(60);
 
-function drawPoints(points) {
-    for (const point of points) {
-        r.DrawCircle(point.x, point.y, 2, r.RED);
-    }
-}
+  return world;
+};
 
-function draw(world) {
-    r.BeginDrawing();
-    r.ClearBackground(r.BLACK);
+const update = () => {};
 
-    r.DrawTriangleLines(world.triangle[0], world.triangle[1], world.triangle[2], r.WHITE);
-    drawPoints(world.points);
+const drawPoints = (points) => {
+  for (const point of points) {
+    r.DrawCircle(point.x, point.y, 2, r.RED);
+  }
+};
 
-    r.EndDrawing();
-}
+const draw = (world) => {
+  r.BeginDrawing();
+  r.ClearBackground(r.BLACK);
 
-function teardown() {
-    r.CloseWindow();
-}
+  r.DrawTriangleLines(
+    world.triangle[0],
+    world.triangle[1],
+    world.triangle[2],
+    r.WHITE,
+  );
+
+  drawPoints(world.points);
+
+  r.EndDrawing();
+};
+
+const teardown = () => r.CloseWindow();
 
 module.exports = {
-    running,
-    setup,
-    update,
-    draw,
-    teardown,
+  running,
+  setup,
+  update,
+  draw,
+  teardown,
 };

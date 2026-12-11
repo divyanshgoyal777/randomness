@@ -1,45 +1,39 @@
 const r = require("raylib");
 
-function running() {
-    return !r.WindowShouldClose();
-}
+const running = () => !r.WindowShouldClose();
 
-function setup() {
-    r.SetTraceLogLevel(r.LOG_NONE);
-    r.InitWindow(800, 800, "Random");
-    r.SetTargetFPS(60);
-}
+const setup = () => {
+  r.SetTraceLogLevel(r.LOG_NONE);
+  r.InitWindow(800, 800, "Random");
+  r.SetTargetFPS(60);
+};
 
-function update(world) { }
+const update = () => {};
 
-function generateRandom(x) {
-    return Math.random() * x;
-}
+const generateRandom = (x) => Math.random() * x;
 
-function createRandomLines(x) {
-    for (let i = 0; i < 50; i++) {
-        const randomX = generateRandom(x);
-        r.DrawLineEx({ x: randomX, y: 0 }, { x: randomX, y: 800 }, 2, r.WHITE);
-    }
-}
+const createRandomLines = (x) => {
+  for (let i = 0; i < 50; i++) {
+    const randomX = generateRandom(x);
+    r.DrawLineEx({ x: randomX, y: 0 }, { x: randomX, y: 800 }, 2, r.WHITE);
+  }
+};
 
-function draw(world) {
-    r.BeginDrawing();
-    r.ClearBackground(r.BLUE);
+const draw = () => {
+  r.BeginDrawing();
+  r.ClearBackground(r.BLUE);
 
-    createRandomLines(800);
+  createRandomLines(800);
 
-    r.EndDrawing();
-}
+  r.EndDrawing();
+};
 
-function teardown() {
-    r.CloseWindow();
-}
+const teardown = () => r.CloseWindow();
 
 module.exports = {
-    running,
-    setup,
-    update,
-    draw,
-    teardown,
+  running,
+  setup,
+  update,
+  draw,
+  teardown,
 };

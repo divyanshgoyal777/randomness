@@ -1,75 +1,65 @@
 const r = require("raylib");
 
-function running() {
-    return !r.WindowShouldClose();
-}
+const running = () => !r.WindowShouldClose();
 
-function generateRandom(x, y) {
-    const randomX = Math.random() * x;
-    const randomY = Math.random() * y;
-    return { x: randomX, y: randomY }
-}
+const generateRandom = (x, y) => {
+  const randomX = Math.random() * x;
+  const randomY = Math.random() * y;
 
-function createRandomPoints(w) {
-    const points = [];
+  return { x: randomX, y: randomY };
+};
 
-    for (let i = 0; i < 1000; i++) {
-        const randomPoints = generateRandom(w.width, w.height)
-        points.push({ x: randomPoints.x, y: randomPoints.y });
-    }
+const createRandomPoints = (w) => {
+  const points = [];
 
-    return points;
-}
+  for (let i = 0; i < 1000; i++) {
+    const randomPoints = generateRandom(w.width, w.height);
+    points.push({ x: randomPoints.x, y: randomPoints.y });
+  }
 
-function setup() {
-    const world = {
-        height: 800,
-        width: 800,
-    }
+  return points;
+};
 
-    world.randomPoints = createRandomPoints(world);
+const setup = () => {
+  const world = {
+    height: 800,
+    width: 800,
+  };
 
-    r.SetTraceLogLevel(r.LOG_NONE);
-    r.InitWindow(world.width, world.height, "Random");
-    r.SetTargetFPS(60);
+  world.randomPoints = createRandomPoints(world);
 
-    return world;
-}
+  r.SetTraceLogLevel(r.LOG_NONE);
+  r.InitWindow(world.width, world.height, "Random");
+  r.SetTargetFPS(60);
 
-function update(world) { }
+  return world;
+};
 
-function getWhiteColor() {
-    return {
-        r: 255,
-        g: 255,
-        b: 255,
-        a: 150,
-    };
-}
+const update = () => {};
 
-function drawPoints(points) {
-    for (const point of points) {
-        r.DrawCircle(point.x, point.y, 15, getWhiteColor());
-    }
-}
+const getWhiteColor = () => ({ r: 255, g: 255, b: 255, a: 150 });
 
-function draw(world) {
-    r.BeginDrawing();
-    r.ClearBackground(r.BLUE);
+const drawPoints = (points) => {
+  for (const point of points) {
+    r.DrawCircle(point.x, point.y, 15, getWhiteColor());
+  }
+};
 
-    drawPoints(world.randomPoints);
+const draw = (world) => {
+  r.BeginDrawing();
+  r.ClearBackground(r.BLUE);
 
-    r.EndDrawing();
-}
+  drawPoints(world.randomPoints);
 
-function teardown() {
-    r.CloseWindow();
-}
+  r.EndDrawing();
+};
+
+const teardown = () => r.CloseWindow();
 
 module.exports = {
-    running,
-    setup,
-    update,
-    draw,
-    teardown,
+  running,
+  setup,
+  update,
+  draw,
+  teardown,
 };
